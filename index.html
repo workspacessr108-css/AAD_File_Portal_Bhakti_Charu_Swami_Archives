@@ -3,24 +3,25 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Google Drive Upload</title>
+    <title>File Portal</title>
 </head>
 
 <body>
-    <h4>Upload File</h4>
+    <h3>📁 File Portal</h3>
     <div id = "dropZone" class = "drop-zone">
-    <p>📁 Drag & Drop Your File Here</p>
+    <h4>Drag & Drop Your File Here</h4>
     <p>or</p>
     
-    <input type="file" id="fileInput" hidden>
-    <button id="chooseBtn">
+    <button id="chooseBtn" class="choose-btn">
         Choose File
     </button>
-    <p id="SelectedFile">No File selected</p>
+    <input type = "file" id = "fileInput" hidden>
+        
+    <p id="selectedFile">No File selected</p>
     </div>
         
-    <button id="uploadBtn">
-        Upload
+    <button id="uploadBtn" class="upload-btn">
+        Upload File
     </button>
 
     <script src="app.js"></script>
