@@ -10,7 +10,7 @@ chooseBtn.addEventListener("click", function() {
 
 fileInput.addEventListener("change", function() {
     if (fileInput.files.length > 0) {
-        selectedFile.textContent = fileInput.files{0}.name;
+        selectedFile.textContent = fileInput.files[0].name;
     }
 })
 
