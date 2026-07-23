@@ -1,4 +1,34 @@
+const chooseBtn = document.getElementById("chooseBtn");
+const fileInput = document.getElementById("fileInput");
+const selectedFile = document.getElementById("selectedFile");
 const uploadButton = document.getElementById("uploadBtn");
+const dropZone = document.getElementById("dropZone")
+
+chooseBtn.addEventListener("click", function() {
+    fileInput.click();
+})
+
+fileInput.addEventListener("change", function() {
+    if (fileInput.files.length > 0) {
+        selectedFile.textContent = fileInput.files{0}.name;
+    }
+})
+
+dropZone.addEventListener("dragover", function(event) {
+    event.preventDefault()
+    dropZone.classList.add("dragover")
+})
+
+dropZone.addEventListener("dragleave", function () {
+    dropZone.classList.remove("dragover");
+});
+
+dropZone.addEventListener("drop", function (event) {
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+    fileInput.files = event.dataTransfer.files;
+    selectedFile.textContent = fileInput.files[0].name;
+});
 
 uploadButton.addEventListener("click", async function () {
 
