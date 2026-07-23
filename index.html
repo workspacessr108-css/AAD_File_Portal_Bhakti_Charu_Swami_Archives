@@ -7,13 +7,18 @@
 </head>
 
 <body>
-
-    <h1>Upload File</h1>
-
-    <input type="file" id="fileInput">
-
-    <br><br>
-
+    <h4>Upload File</h4>
+    <div id = "dropZone" class = "drop-zone">
+    <p>📁 Drag & Drop Your File Here</p>
+    <p>or</p>
+    
+    <input type="file" id="fileInput" hidden>
+    <button id="chooseBtn">
+        Choose File
+    </button>
+    <p id="SelectedFile">No File selected</p>
+    </div>
+        
     <button id="uploadBtn">
         Upload
     </button>
