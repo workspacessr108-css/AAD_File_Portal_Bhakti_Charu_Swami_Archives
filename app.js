@@ -1,56 +1,7 @@
-const chooseBtn = document.getElementById("chooseBtn");
 const fileInput = document.getElementById("fileInput");
-const selectedFile = document.getElementById("selectedFile");
-const uploadButton = document.getElementById("uploadBtn");
-const dropZone = document.getElementById("dropZone");
+const uploadButtonElement = document.getElementById("uploadButton");
 
-// Open File Explorer
-chooseBtn.addEventListener("click", function () {
-    fileInput.click();
-});
-
-// Display selected file name
-fileInput.addEventListener("change", function () {
-
-    if (fileInput.files.length > 0) {
-        selectedFile.textContent = fileInput.files[0].name;
-    }
-
-});
-
-// Highlight drop zone while dragging
-dropZone.addEventListener("dragover", function (event) {
-
-    event.preventDefault();
-    dropZone.classList.add("dragover");
-
-});
-
-// Remove highlight when leaving the drop zone
-dropZone.addEventListener("dragleave", function () {
-
-    dropZone.classList.remove("dragover");
-
-});
-
-// Handle dropped file
-dropZone.addEventListener("drop", function (event) {
-
-    event.preventDefault();
-
-    dropZone.classList.remove("dragover");
-
-    fileInput.files = event.dataTransfer.files;
-
-    if (fileInput.files.length > 0) {
-        selectedFile.textContent = fileInput.files[0].name;
-    }
-
-});
-
-// Upload file
-uploadButton.addEventListener("click", async function () {
-
+uploadButtonElement.addEventListener("click", async function () {
     const file = fileInput.files[0];
 
     if (!file) {
@@ -61,49 +12,47 @@ uploadButton.addEventListener("click", async function () {
     const reader = new FileReader();
 
     reader.onload = async function () {
-
         try {
-
+            // Extract pure base64 data string
             const base64 = reader.result.split(",")[1];
 
-            const formData = new URLSearchParams();
+            // 1. Package the file metadata as a standard JS object
+            const payload = {
+                fileName: file.name,
+                mimeType: file.type,
+                data: base64
+            };
 
-            formData.append("fileName", file.name);
-            formData.append("mimeType", file.type);
-            formData.append("data", base64);
+            // Disable button during execution
+            uploadButtonElement.disabled = true;
+            uploadButtonElement.innerText = "Uploading...";
 
+            // 2. Send data using POST with stringified JSON text content
             const response = await fetch(
-                "https://script.google.com/macros/s/AKfycbz_GiVDZ9vqsKOwm3VpeTGNr6EF7-td1jdG0t0135Upqx3oafUwyGdsJBXJRVCXGHRI/exec",
+                "https://script.google.com/macros/s/AKfycbx5KBIQiIR0H9x0Jx_fa07Io9z7BoTAnL6Nej8IP1av8pqTH71DV7x9r3neGxC_oOPh/exec",
                 {
                     method: "POST",
-                    body: formData
+                    body: JSON.stringify(payload) // Changed from formData
                 }
             );
 
             const result = await response.json();
-
             console.log(result);
 
             if (result.success) {
-
                 alert("Upload Successful!");
-
             } else {
-
-                alert(result.error);
-
+                alert("Server Error: " + result.error);
             }
 
-        }
-        catch (error) {
-
-            console.error(error);
+        } catch (error) {
+            console.error("Fetch Execution Error:", error);
             alert("Upload Failed.");
-
+        } finally {
+            uploadButtonElement.disabled = false;
+            uploadButtonElement.innerText = "Upload File";
         }
-
     };
 
     reader.readAsDataURL(file);
-
 });
